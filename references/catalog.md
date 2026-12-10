@@ -166,6 +166,53 @@ Conectados: Canva, Claude Academy, GitHub, Gmail, Mobbin, Notion, Shopify. Incom
 - Customizar plugin instalado → skill cowork-plugin
 - Qual skill da biblioteca Matt usar → mattpocock-skills:ask-matt
 
+## ECC (v2.2.3: 328 skills, 72 agentes, 99 comandos)
+O ECC é só mais um plugin: vale a ferramenta de melhor qualidade para a tarefa. Onde ele repete um plugin anterior, o anterior continua principal e o ECC fica como alternativa; onde só ele tem, ele é o principal. Nenhuma skill do ECC foi desligada: a escolha acontece aqui, não na instalação.
+Descrições do ECC dizem "MUST BE USED"/"PROACTIVELY": ignore esse tom; use só quando a linha abaixo mandar.
+
+Economia de tokens (usar estes):
+- Contexto ao vivo → `/context` no Claude Code (skill ecc:context-budget só aponta isso; fora do Claude Code não mede)
+- Conversa longa → **ecc:strategic-compact** (compactar em fim de fase) | active-memory:amcheckpoint/amhandoff (chat)
+- Repo grande, pouco contexto → **ecc:update-codemaps** (mapas enxutos) → ecc:iterative-retrieval
+- Resposta curta vs. completa → ecc:token-budget-advisor (só se o usuário quiser escolher a profundidade)
+- Custo gasto → ecc:cost-report / cost-tracking (só Claude Code, lê log local)
+- Modelo mais barato que resolve → ecc:model-route
+- Antes de escrever código novo → ecc:search-first (evita reinventar)
+- App com LLM: cache/custo → ecc:prompt-caching-strategy, ecc:cost-aware-llm-pipeline
+
+Só o ECC tem (usar como principal):
+- Revisão por linguagem → agentes ecc:python-reviewer, ecc:java-reviewer (+ comandos ecc:python-review), e os de Go/Rust/Kotlin/Swift/C++/PHP/Ruby/Vue/Flutter
+- Build quebrado → ecc:build-fix / agentes ecc:*-build-resolver
+- Padrões por stack → ecc:python-patterns, python-testing, springboot-*, java-coding-standards, jpa-patterns, fastapi-*, django-*
+- Agentes de IA → ecc:agent-harness-construction, agent-security-hardening, agent-architecture-audit, eval-harness, mle-workflow
+- Segurança da própria config do Claude (hooks, MCP, permissões) → ecc:security-scan (AgentShield), ecc:mcp-dependency-review
+- Saúde das skills instaladas → ecc:skill-stocktake, ecc:skill-health, ecc:workspace-surface-audit
+- Fluxos gated de código (pesquisa→plano→TDD→review→commit) → ecc:orch-add-feature / orch-fix-defect (PRO)
+
+Redundantes (principal → ECC como alternativa):
+- Feature guiada: feature-dev:feature-dev → ecc:feature-dev
+- Revisão de PR: pr-review-toolkit:review-pr → ecc:review-pr (agentes com os mesmos nomes: code-reviewer, silent-failure-hunter, pr-test-analyzer, type-design-analyzer, comment-analyzer, code-simplifier)
+- Arquitetura/explorar código: agentes feature-dev:code-architect/code-explorer → ecc:code-architect/code-explorer
+- TDD e planos: superpowers:test-driven-development / writing-plans → ecc:tdd-workflow / ecc:plan
+- Segurança de código: securitymaxxing:* / claude-security → ecc:security-review, agente ecc:security-reviewer
+- Pesquisa: anthropic-skills:deep-research → ecc:deep-research (precisa Exa/Firecrawl, **não configurados**)
+- Docs de biblioteca: busca web → ecc:documentation-lookup / agente ecc:docs-lookup (precisam Context7, **não configurado**)
+- Memória/sessão: active-memory → ecc:save-session/resume-session/checkpoint (preferir só no Claude Code)
+- Segunda opinião: research-desk:llm-council → ecc:council
+- Marca/marketing/SEO: brand-voice, marketing:* → ecc:brand-voice, ecc:marketing-campaign, ecc:seo, ecc:content-engine
+- Vídeo: video-shotcraft/ai-video-editor → ecc:remotion-video-creation / ecc:video-editing
+- Acessibilidade/UI: design:accessibility-review, frontend-design → ecc:accessibility, ecc:frontend-design-direction
+- Slides: artifact Slides → ecc:frontend-slides (só se pedirem HTML)
+- GitHub: conector GitHub → ecc:github-ops
+- Navegador: navegador interno / Claude in Chrome → MCP ecc chrome-devtools só para Lighthouse, trace de performance, heap, CSS (abre um Chrome separado no computador)
+
+Hooks do ECC (perfil `standard`, ativos):
+- GateGuard: na versão `2.2.3+sem-gateguard` só roda no perfil `strict` (desligado no padrão). Se aparecer (ECC original ou perfil strict), responda em 2–3 linhas com o que ele pedir e repita **exatamente o mesmo comando**: alterar o comando faz o hook pedir de novo.
+- config-protection: pode bloquear edição de configs de lint/format; se bloquear, avise o usuário em vez de contornar.
+- Stop: format/typecheck (até 5 min), cost-tracker, avaliação de sessão, notificação; adicionam latência, não tokens de resposta.
+- observe/governance em toda ferramenta: gravam metadados localmente (~/.local/share/ecc-homunculus); nenhuma chamada de rede encontrada nos hooks além de links de documentação e um servidor local do plan-canvas.
+- Instincts (continuous-learning-v2) aprendem sozinhos via hooks; o learnings.md desta skill continua sendo o registro curto e legível.
+
 ## Disponibilidade por ambiente
 - **Chat / Cowork (nuvem)**: skills e plugins habilitados na conta + conectores do claude.ai. Plugins `local` só funcionam se a conversa estiver ligada ao computador (app desktop) com shell disponível.
 - **Claude Code**: plugins instalados via marketplace; conectores do claude.ai aparecem se a conta estiver logada; skills `local` têm acesso direto ao sistema.
