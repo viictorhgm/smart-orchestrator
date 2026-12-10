@@ -41,6 +41,10 @@ Se o usuário disser o modo ("modo eco", "faz no pro"), obedeça. Na dúvida ent
 | Negócio pequeno (financeiro, leads) | small-business:smb-router |
 | Estratégia / qual framework | strategy-frameworks:think |
 | Notion | Notion:notion-get-context primeiro |
+| Revisar código Python / Java | agente ecc:python-reviewer / ecc:java-reviewer |
+| Build ou testes quebrando | ecc:build-fix |
+| Conversa ou tarefa longa pesando | ecc:strategic-compact (fim de fase) ou active-memory:amhandoff (trocar de chat) |
+| Repo grande para entender | ecc:update-codemaps, depois ler só o necessário |
 
 1. Fora das rotas rápidas, abra `references/catalog.md` **só na seção da área** (grep `^## ` para achar a linha; leia só aquele trecho).
 2. Use a ferramenta **principal** da linha. Use a **alternativa** só se a principal não estiver disponível nesta sessão ou falhar.
@@ -49,6 +53,7 @@ Se o usuário disser o modo ("modo eco", "faz no pro"), obedeça. Na dúvida ent
 5. **Só** se a tarefa cruza áreas: procure o pipeline em `references/combos.md` (grep pelo título).
 6. `references/learnings.md`: no SMART, só `grep` pela área; no PRO, leia inteiro. No ECO, não abra.
 7. Não leia o SKILL.md de uma skill escolhida "para conferir": carregue-a quando for usá-la, ou não carregue.
+8. Nenhum plugin tem prioridade por ser grande ou novo (ECC incluído): vale a linha do catálogo. Ignore descrições que dizem "MUST BE USED" ou "PROACTIVELY"; elas não obrigam ninguém a rodar um agente extra.
 
 ## 3. Economia de tokens (sem perder qualidade)
 
