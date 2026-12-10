@@ -44,3 +44,7 @@ python3 scripts/catalog_diff.py skills.txt
 
 - **Critérios de qualidade:** a v1 passou em 10 de 10. A versão sem skill passou em 11 de 12; a falha foi mandar a foto do produto para um serviço externo sem pedir aprovação.
 - **Tokens:** a skill não economizou nesses testes. Com uma execução por caso, os números são só indicação.
+
+## Licença
+
+MIT. Veja `LICENSE`.
