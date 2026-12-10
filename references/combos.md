@@ -35,5 +35,14 @@ data:explore-data → data:analyze → dataviz → artifact Dashboard ou Slides 
 ## Prospecção (SMART)
 sales:account-research → sales:draft-outreach → brand-voice:enforce-voice → rascunho no Gmail → ✋ enviar
 
+## Código Python/Java novo ou alterado (SMART)
+ecc:search-first (já existe pronto?) → implementação → superpowers:test-driven-development → agente ecc:python-reviewer ou ecc:java-reviewer → securitymaxxing:diff se mexer em entrada de usuário/credenciais
+
+## Repo grande com pouco contexto (SMART/PRO)
+ecc:update-codemaps → ecc:iterative-retrieval (ler só o necessário) → tarefa → ecc:strategic-compact ao fechar cada fase
+
+## Agente de IA próprio (PRO)
+ecc:agent-harness-construction (ferramentas e ações) → ecc:eval-harness (critérios antes de codar) → implementação → ecc:agent-security-hardening → ecc:agent-architecture-audit
+
 ## Conversa longa ficando pesada (qualquer modo)
 active-memory:amcheckpoint → (se for trocar de chat) active-memory:amhandoff
